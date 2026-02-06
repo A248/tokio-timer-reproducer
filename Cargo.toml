@@ -1,0 +1,16 @@
+[package]
+name = "livelock-reproducer"
+version = "0.1.0"
+license = "Apache-2.0"
+authors = ["Anand Beh <a248-dev@tuta.io>"]
+edition = "2024"
+
+[dependencies]
+tokio = { version = "1.49.0", features = ["time", "rt", "rt-multi-thread"] }
+
+[profile.release]
+lto = true
+codegen-units = 1
+
+[features]
+cooperative = []
